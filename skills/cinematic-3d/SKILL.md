@@ -64,8 +64,8 @@ rest of the work follows from that decision, so match it to the subject:
 ## Stage 1: Geometry
 
 **Upgrading:** leave it alone. Same meshes, same vertices, same camera, same behaviour. That proves the
-improvement came from surfaces and light, and it keeps the user's work intact. If a model really is too
-crude to save, finish the other stages, then say which one and ask before remodelling it.
+improvement came from surfaces and light, and it keeps the user's work intact. If a shape still gives the
+scene away, finish the other stages and offer to fix it at the end (see "Working with the user").
 
 **Building new:** get the scene complete and in real metres before any polish. Use plausible sizes, small
 bevels on hard edges (`RoundedBoxGeometry` from the addons), thickness on things that have it, and
@@ -116,7 +116,8 @@ node <skill>/scripts/look.mjs sheet <shots>/compare.png "Before=..." "Materials=
 
 Open the comparison and be a hard judge. Does the subject read at a glance? Does anything still look like
 plastic? Are textures stretched, tiled, or the wrong size? Do objects sit on the floor or float? Then fix
-what you see. One more round of looking usually helps more than one more effect.
+what you see. One more round of looking usually helps more than one more effect. In an upgrade, faults in
+the shapes themselves are not yours to fix yet: note them for the offer at the end.
 
 The warnings are a prompt to think, not a score. Fix each one or say why it suits this scene: a white
 product page is meant to have few dark pixels. For scale, one flat bedroom had 80% of its pixels within
@@ -155,5 +156,14 @@ Pause only for decisions that are theirs:
 When you finish, show the comparison, and say in plain words what changed in each stage, the vertex count
 before and after, the brightness change, the frame rate, any package you added, and anything you would
 still improve. Answer in the user's language.
+
+**Offer to reshape what surfaces cannot fix.** A linen texture does not hide a pillow shaped like an egg.
+After every upgrade, look at the soft things in the final shot: pillows, bedding, cushions, curtains,
+upholstery, clothes. If any are still smooth ovals or stiff sheets, or hover above what they should rest
+on, name each one, say what is wrong with it, and end your reply by asking whether to reshape them. Do the
+same for a hard object that is too crude to save. Change no shapes until the user says yes, then only the
+ones you named. Leave the offer out if every shape holds up, if the scene is stylised on purpose, or if the
+user has already turned down reshaping. Being asked to keep the furniture as it is means do not touch it;
+it does not mean do not ask.
 
 `references/sources.md` records which ideas come from the source video and papers and which are additions.
