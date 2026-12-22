@@ -1,0 +1,20 @@
+{
+  "name": "cinematic-3d",
+  "interface": {
+    "displayName": "Cinematic 3D"
+  },
+  "plugins": [
+    {
+      "name": "cinematic-3d",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/ShawnLYZ/cinematic-3d.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "cinematic-3d",
+  "version": "1.0.0",
+  "description": "Makes Three.js and React Three Fiber scenes look filmed instead of computer-generated, by fixing surfaces, light and camera without remodelling. Also builds new scenes to the same standard and checks the picture after each step.",
+  "author": {
+    "name": "ShawnLYZ",
+    "url": "https://github.com/ShawnLYZ"
+  },
+  "homepage": "https://github.com/ShawnLYZ/cinematic-3d",
+  "repository": "https://github.com/ShawnLYZ/cinematic-3d",
+  "license": "MIT",
+  "keywords": ["threejs", "react-three-fiber", "3d", "webgl", "webgpu", "pbr", "lighting", "materials", "rendering"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Cinematic 3D",
+    "shortDescription": "Make Three.js scenes look filmed",
+    "longDescription": "Code-written 3D usually looks fake because of its surfaces and light, not its models. This skill fixes those in order (surfaces, then light, then camera) and checks the picture after each step. It improves scenes you already have without remodelling them, and builds new ones to the same standard, in Three.js and React Three Fiber.",
+    "developerName": "ShawnLYZ",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://github.com/ShawnLYZ/cinematic-3d",
+    "defaultPrompt": [
+      "This bedroom looks like plastic. Make it look like a real photo.",
+      "Build an underground car park at night with a wet floor in Three.js.",
+      "Make this product viewer look more expensive, but keep our colours."
+    ]
+  }
+}

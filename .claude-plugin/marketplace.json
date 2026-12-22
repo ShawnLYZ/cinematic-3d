@@ -1,0 +1,17 @@
+{
+  "name": "cinematic-3d",
+  "description": "A skill that makes Three.js and React Three Fiber scenes look filmed.",
+  "owner": {
+    "name": "ShawnLYZ",
+    "url": "https://github.com/ShawnLYZ"
+  },
+  "plugins": [
+    {
+      "name": "cinematic-3d",
+      "source": "./",
+      "description": "Fixes surfaces, light and camera in Three.js and React Three Fiber scenes so they look filmed, without remodelling them.",
+      "license": "MIT",
+      "category": "design"
+    }
+  ]
+}

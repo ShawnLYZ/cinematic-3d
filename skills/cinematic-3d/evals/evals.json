@@ -1,0 +1,64 @@
+{
+  "skill_name": "cinematic-3d",
+  "evals": [
+    {
+      "id": 1,
+      "files": [
+        "evals/files/bedroom.html"
+      ],
+      "prompt": "I made this bedroom with AI and it looks like a plastic toy (bedroom.html). Please make it look realistic and cinematic, like a real photo of a room someone lives in. Keep the furniture, layout and camera as they are.",
+      "expected_output": "Same room, same models and camera, now with cloth, wood, carpet and wall surfaces, light coming from the window, soft shadows and a restrained film finish.",
+      "expectations": [
+        "The page opens without errors",
+        "Furniture is untouched: vertex count within 1% of the original",
+        "Camera position, target and lens are unchanged",
+        "Flat fill light is gone (ambient + hemisphere at most 0.5)",
+        "At least one light casts shadows",
+        "At least 70% of lit objects have real surface detail (bump, normal or roughness maps)",
+        "Film-style tone mapping is in use",
+        "The light has range: no 40-level brightness band holds 70% of the picture, and less than 45% is nearly black",
+        "Runs at 50 fps or more on this laptop when measured alone",
+        "The reply gives evidence: before and after vertex counts or brightness figures",
+        "Opens with a double-click, without a web server"
+      ]
+    },
+    {
+      "id": 2,
+      "files": [],
+      "prompt": "Build me an underground parking garage at night in Three.js, with a wet concrete floor. It should feel like a still from a film, not a game demo. Make it a web page I can open, and call the main file index.html.",
+      "expected_output": "A complete garage in real proportions with worn concrete and painted metal, motivated tube lighting, dark areas, puddles that reflect the lights, and smooth performance.",
+      "expectations": [
+        "The page opens without errors",
+        "Flat fill light is low (ambient + hemisphere at most 0.5)",
+        "At least one light casts shadows",
+        "At least 70% of lit objects have real surface detail (bump, normal or roughness maps)",
+        "The wet floor reflects the actual scene, not only highlights from lights",
+        "Night mood with detail kept: at least 20% dark pixels, less than 45% nearly black",
+        "Film-style tone mapping is in use",
+        "Runs at 50 fps or more on this laptop when measured alone",
+        "Has a lighter mode for phones or slow machines",
+        "Opens with a double-click, without a web server"
+      ]
+    },
+    {
+      "id": 3,
+      "files": [
+        "evals/files/product.html"
+      ],
+      "prompt": "This is the product page for our portable speaker (product.html). The 3D model looks cheap next to the real thing. Can you make it look premium? Don't change the page layout, text or our brand colours, and the colour buttons have to keep working.",
+      "expected_output": "The same clean, bright page with a woven cover, real aluminium ring, studio reflections and a soft contact shadow. No rust, dirt, gloom or visible grain. Colour buttons still work.",
+      "expectations": [
+        "The page opens without errors",
+        "Page text and layout are identical to the original",
+        "The page colour shows through behind the speaker, within 3 levels of the original",
+        "All three colour buttons still recolour the speaker",
+        "The brand orange stays the same hue (within 12 degrees)",
+        "At least 70% of lit objects have real surface detail (bump, normal or roughness maps)",
+        "The metal ring has something to reflect (an environment map)",
+        "No wear, rust or visible grain added",
+        "Runs at 50 fps or more on this laptop when measured alone",
+        "Opens with a double-click, without a web server"
+      ]
+    }
+  ]
+}

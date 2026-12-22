@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bedroom</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#cfd6da}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xcfd6da);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 50);
+camera.position.set(3.1, 1.75, 3.4);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(-0.4, 0.75, -0.6);
+controls.enableDamping = true;
+
+// materials
+const mat = (color, roughness = 0.5, metalness = 0.1) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
+const M = {
+  wall: mat(0xe3ddd2, 0.8, 0), floor: mat(0xb48a60), wood: mat(0x8a5f3c), darkWood: mat(0x5b3f2a),
+  sheet: mat(0xf1eee8), quilt: mat(0x8fa3ad), throw: mat(0xc98f5a), pillow: mat(0xf5f2ec), cushion: mat(0x54707e),
+  rug: mat(0xd8cbb4), curtain: mat(0xe9e4da), metal: mat(0xc9a86a, 0.3, 0.6), pot: mat(0xb5654a), leaf: mat(0x4f7a4a),
+  shade: mat(0xfff1d8), frame: mat(0x2f2f2f), art: mat(0x9db4a6), glass: new THREE.MeshBasicMaterial({ color: 0xeaf4ff }),
+};
+const add = (geometry, material, x, y, z, parent = scene) => {
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.position.set(x, y, z); mesh.castShadow = mesh.receiveShadow = true; parent.add(mesh);
+  return mesh;
+};
+const box = (w, h, d, m, x, y, z, r = 0.02) => add(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.1, h / 2.1, d / 2.1)), m, x, y, z);
+
+// room: open towards the camera, window in the left wall
+add(new THREE.BoxGeometry(9, 0.1, 9), M.floor, 2, -0.05, 2);
+add(new THREE.BoxGeometry(9, 2.7, 0.1), M.wall, 2, 1.35, -2.55);
+add(new THREE.BoxGeometry(0.1, 0.8, 5), M.wall, -2.55, 0.4, 0);
+add(new THREE.BoxGeometry(0.1, 0.4, 5), M.wall, -2.55, 2.5, 0);
+add(new THREE.BoxGeometry(0.1, 1.5, 1.5), M.wall, -2.55, 1.55, -1.75);
+add(new THREE.BoxGeometry(0.1, 1.5, 1.7), M.wall, -2.55, 1.55, 1.65);
+add(new THREE.BoxGeometry(9, 0.1, 9), M.wall, 2, 2.75, 2);
+box(9, 0.1, 0.03, M.pillow, 2, 0.05, -2.48, 0.01); box(0.03, 0.1, 5, M.pillow, -2.48, 0.05, 0, 0.01);
+add(new THREE.PlaneGeometry(1.8, 1.5), M.glass, -2.7, 1.55, -0.1).rotation.y = Math.PI / 2;
+for (const z of [-1, -0.1, 0.8]) box(0.06, 1.5, 0.05, M.pillow, -2.53, 1.55, z);
+for (const y of [0.8, 2.3]) box(0.08, 0.06, 1.85, M.pillow, -2.52, y, -0.1);
+
+// curtains
+for (const z of [-1.25, 1.05]) {
+  const g = new THREE.PlaneGeometry(0.6, 2.2, 60, 8), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 52) * 0.035 + Math.sin(p.getX(i) * 23) * 0.015);
+  g.computeVertexNormals(); M.curtain.side = THREE.DoubleSide;
+  add(g, M.curtain, -2.38, 1.3, z).rotation.y = Math.PI / 2;
+}
+const rod = add(new THREE.CylinderGeometry(0.015, 0.015, 3, 16), M.metal, -2.38, 2.42, -0.1); rod.rotation.x = Math.PI / 2;
+
+// bed
+box(1.8, 0.28, 2.1, M.wood, -0.6, 0.2, -1.4); box(1.9, 1.1, 0.08, M.wood, -0.6, 0.6, -2.44, 0.03);
+box(1.72, 0.24, 2.02, M.sheet, -0.6, 0.45, -1.38, 0.08);
+{
+  const g = new THREE.PlaneGeometry(2.0, 1.5, 120, 90), p = g.attributes.position; g.rotateX(-Math.PI / 2);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i), over = Math.max(0, Math.abs(x) - 0.86);
+    p.setY(i, 0.05 + Math.sin(x * 9 + z * 4) * 0.012 + Math.sin(z * 13 - x * 5) * 0.008 - over * 2.4);
+    if (over) p.setX(i, Math.sign(x) * (0.88 + over * 0.25));
+  }
+  g.computeVertexNormals(); M.quilt.side = THREE.DoubleSide; add(g, M.quilt, -0.6, 0.57, -1.05);
+}
+{
+  const g = new THREE.PlaneGeometry(2.04, 0.55, 80, 20), p = g.attributes.position; g.rotateX(-Math.PI / 2);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i), over = Math.max(0, Math.abs(x) - 0.9);
+    p.setY(i, 0.085 + Math.sin(x * 7 + z * 8) * 0.012 - over * 2.6); if (over) p.setX(i, Math.sign(x) * (0.92 + over * 0.2));
+  }
+  g.computeVertexNormals(); M.throw.side = THREE.DoubleSide; add(g, M.throw, -0.6, 0.575, -0.62);
+}
+const pillow = (x, y, z, w, m, tilt) => { const o = add(new THREE.SphereGeometry(0.5, 40, 28), m, x, y, z); o.scale.set(w, 0.2, 0.44); o.rotation.x = tilt; };
+pillow(-1.02, 0.72, -2.08, 0.72, M.pillow, 0.5); pillow(-0.18, 0.72, -2.08, 0.72, M.pillow, 0.5); pillow(-0.6, 0.76, -1.84, 0.5, M.cushion, 0.75);
+
+// nightstand, lamp, books
+box(0.5, 0.5, 0.42, M.darkWood, 0.72, 0.27, -2.2); box(0.42, 0.16, 0.02, M.wood, 0.72, 0.38, -1.985, 0.005);
+add(new THREE.SphereGeometry(0.015, 16, 12), M.metal, 0.72, 0.38, -1.965);
+add(new THREE.CylinderGeometry(0.08, 0.09, 0.02, 32), M.metal, 0.78, 0.53, -2.24); add(new THREE.CylinderGeometry(0.012, 0.012, 0.3, 16), M.metal, 0.78, 0.68, -2.24);
+add(new THREE.CylinderGeometry(0.1, 0.16, 0.2, 40, 1, true), M.shade, 0.78, 0.88, -2.24); M.shade.side = THREE.DoubleSide;
+box(0.2, 0.03, 0.14, M.cushion, 0.6, 0.535, -2.1, 0.004).rotation.y = 0.2; box(0.18, 0.025, 0.13, M.pot, 0.6, 0.565, -2.1, 0.004).rotation.y = -0.1;
+
+// dresser, plant, picture, rug
+box(1.1, 0.85, 0.45, M.wood, 1.75, 0.45, -2.2); for (const y of [0.24, 0.5, 0.74]) { box(1.0, 0.2, 0.02, M.darkWood, 1.75, y, -1.965, 0.005); add(new THREE.SphereGeometry(0.018, 16, 12), M.metal, 1.75, y, -1.945); }
+add(new THREE.CylinderGeometry(0.1, 0.075, 0.18, 32), M.pot, 2.05, 0.965, -2.2);
+for (let i = 0; i < 14; i++) { const l = add(new THREE.SphereGeometry(0.5, 16, 10), M.leaf, 2.05 + Math.cos(i * 2.4) * 0.1, 1.18 + (i % 5) * 0.045, -2.2 + Math.sin(i * 2.4) * 0.1); l.scale.set(0.07, 0.3, 0.02); l.rotation.set(Math.sin(i * 2.4) * 0.6, -i * 2.4, -Math.cos(i * 2.4) * 0.6); }
+box(0.8, 0.6, 0.03, M.frame, 1.7, 1.75, -2.48, 0.005); add(new THREE.PlaneGeometry(0.72, 0.52), M.art, 1.7, 1.75, -2.46);
+box(2.4, 0.025, 1.6, M.rug, 0, 0.013, 0.55, 0.01);
+
+// lights
+scene.add(new THREE.HemisphereLight(0xffffff, 0xdcdcdf, 1.45));
+scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+const sun = new THREE.DirectionalLight(0xffffff, 1.0);
+sun.position.set(3, 5, 4); sun.castShadow = true;
+scene.add(sun);
+
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>

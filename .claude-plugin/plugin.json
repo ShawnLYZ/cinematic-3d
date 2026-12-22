@@ -1,0 +1,15 @@
+{
+  "name": "cinematic-3d",
+  "displayName": "Cinematic 3D",
+  "version": "1.0.0",
+  "description": "Makes Three.js and React Three Fiber scenes look filmed instead of computer-generated, by fixing surfaces, light and camera without remodelling. Also builds new scenes to the same standard and checks the picture after each step.",
+  "author": {
+    "name": "ShawnLYZ",
+    "url": "https://github.com/ShawnLYZ"
+  },
+  "homepage": "https://github.com/ShawnLYZ/cinematic-3d",
+  "repository": "https://github.com/ShawnLYZ/cinematic-3d",
+  "license": "MIT",
+  "keywords": ["threejs", "react-three-fiber", "3d", "webgl", "webgpu", "pbr", "lighting", "materials", "rendering", "skill"],
+  "skills": "./skills/"
+}

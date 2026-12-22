@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit One - portable speaker</title>
+<style>
+:root{--ink:#14181f;--brand:#e2552b}
+*{box-sizing:border-box}body{margin:0;background:#f4f3f1;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+nav{display:flex;justify-content:space-between;padding:24px 48px;font-weight:600}
+main{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;min-height:calc(100vh - 72px);padding:0 48px;gap:24px}
+h1{font-size:64px;line-height:1.02;letter-spacing:-.03em;margin:0 0 16px}p{max-width:42ch;color:#4c5360;margin:0 0 28px}
+#stage{height:min(78vh,720px);position:relative}#stage canvas{display:block;width:100%;height:100%}
+.sw{display:flex;gap:12px;margin:0 0 28px}.sw button{width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #c9c7c2;cursor:pointer}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}.buy{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:14px 28px;font:600 16px system-ui;cursor:pointer}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:0 20px 32px}nav{padding:20px}h1{font-size:44px}#stage{height:52vh;order:-1}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<nav><span>Orbit</span><span>$179</span></nav>
+<main>
+  <section>
+    <h1>Orbit One</h1>
+    <p>Room-filling sound from a speaker the size of a mug. Woven cover, aluminium ring, twenty hours on one charge.</p>
+    <div class="sw" role="group" aria-label="Colour">
+      <button style="background:#e2552b" data-c="#e2552b" aria-label="Ember" aria-pressed="true"></button>
+      <button style="background:#2f4858" data-c="#2f4858" aria-label="Harbour" aria-pressed="false"></button>
+      <button style="background:#d9d3c7" data-c="#d9d3c7" aria-label="Sand" aria-pressed="false"></button>
+    </div>
+    <button class="buy">Add to basket</button>
+  </section>
+  <div id="stage"></div>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 20);
+camera.position.set(0.9, 0.75, 2.6);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.38, 0); controls.enableZoom = false; controls.enablePan = false; controls.enableDamping = true;
+controls.minPolarAngle = 0.9; controls.maxPolarAngle = 1.5;
+
+const cover = new THREE.MeshStandardMaterial({ color: 0xe2552b, roughness: 0.3, metalness: 0.1 });
+const shell = new THREE.MeshStandardMaterial({ color: 0x1c2026, roughness: 0.3, metalness: 0.1 });
+const ring = new THREE.MeshStandardMaterial({ color: 0xc9ccd1, roughness: 0.3, metalness: 0.5 });
+const mark = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
+const speaker = new THREE.Group(); scene.add(speaker);
+const add = (g, m, y = 0) => { const o = new THREE.Mesh(g, m); o.position.y = y; o.castShadow = o.receiveShadow = true; speaker.add(o); return o; };
+const lathe = (pts) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), 128);
+
+add(lathe([[0, 0], [0.3, 0], [0.325, 0.008], [0.335, 0.03], [0.335, 0.07], [0.33, 0.075]]), shell);
+add(lathe([[0.33, 0.075], [0.345, 0.09], [0.35, 0.12], [0.35, 0.62], [0.345, 0.65], [0.33, 0.665]]), cover);
+add(new THREE.TorusGeometry(0.325, 0.014, 24, 128), ring, 0.675).rotation.x = Math.PI / 2;
+add(lathe([[0.318, 0.675], [0.3, 0.68], [0.27, 0.672], [0, 0.668]]), shell);
+for (const [x, z] of [[-0.12, 0], [0, 0], [0.12, 0]]) { const b = add(new THREE.CylinderGeometry(0.034, 0.036, 0.012, 48), shell, 0.676); b.position.x = x; b.position.z = z; }
+for (const [w, h, x] of [[0.028, 0.005, -0.12], [0.028, 0.005, 0.12], [0.005, 0.028, 0.12]]) { const b = add(new THREE.BoxGeometry(w, 0.002, h), mark, 0.683); b.position.x = x; }
+const loop = add(new THREE.TorusGeometry(0.07, 0.012, 16, 64), shell, 0.56); loop.position.x = -0.36; loop.scale.z = 1.6;
+const badge = add(new THREE.CylinderGeometry(0.035, 0.035, 0.008, 48), ring, 0.2); badge.position.z = 0.35; badge.rotation.x = Math.PI / 2;
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: 0.15 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+scene.add(new THREE.AmbientLight(0xffffff, 1.6));
+scene.add(new THREE.HemisphereLight(0xffffff, 0xdcdcdf, 1.2));
+const light = new THREE.DirectionalLight(0xffffff, 1.2); light.position.set(2, 4, 3); light.castShadow = true; scene.add(light);
+
+document.querySelectorAll('.sw button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.sw button').forEach((o) => o.setAttribute('aria-pressed', o === b));
+  cover.color.set(b.dataset.c);
+}));
+const fit = () => { const { clientWidth: w, clientHeight: h } = stage; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+addEventListener('resize', fit); fit();
+renderer.setAnimationLoop((t) => { speaker.rotation.y = t * 0.00015; controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>
