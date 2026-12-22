@@ -1,6 +1,6 @@
 ---
 name: cinematic-3d
-description: Make Three.js and React Three Fiber scenes look filmed instead of computer-generated, by fixing surfaces, light and camera without remodelling, or build new scenes to that standard. Use this skill whenever the user is creating, improving or debugging the look of anything 3D in code - a room, product viewer, configurator, game level, hero section, WebGL or WebGPU demo - even if they only say it looks plastic, flat, fake, cheap, washed out, lifeless or "like AI made it", or ask for realistic materials, better lighting, shadows, reflections, wet floors, PBR textures, ambient occlusion, bloom, film grain or a cinematic mood. Not for Unity, Blender, Unreal or Babylon.js work, 3D charts, or CSS-only 3D effects.
+description: Make Three.js and React Three Fiber scenes look filmed instead of computer-generated, by fixing surfaces, light and camera without remodelling, or build new scenes to that standard. Use this skill whenever the user is creating, improving or debugging the look of anything 3D in code - a room, product viewer, configurator, game level, hero section, WebGL or WebGPU demo - even if they only say it looks plastic, flat, fake, cheap, washed out, lifeless or "like AI made it", or ask for realistic materials, better lighting, shadows, reflections, wet floors, PBR textures, ambient occlusion, bloom, film grain or a cinematic mood. Not for cartoon, painted, printed or other stylised looks, Unity, Blender, Unreal or Babylon.js work, 3D charts, or CSS-only 3D effects.
 ---
 
 # Cinematic 3D
@@ -58,8 +58,9 @@ rest of the work follows from that decision, so match it to the subject:
 - **Products and showrooms:** nearly perfect surfaces and a bright, controlled studio. Faint variation in
   roughness, crisp reflections and a soft contact shadow do the work. Rust, gloom and heavy grain would
   be damage, and so would changing the brand's colours or background.
-- **Deliberately stylised scenes** (toon, low-poly, flat): keep the style. Improve light, shadow and
-  occlusion, and leave the surfaces alone.
+- **Deliberately stylised scenes** (toon, low-poly, flat), or requests for such a look: switch to the
+  `stylized-3d` skill if you have it. Otherwise keep the style, improve light, shadow and occlusion, and
+  leave the surfaces alone.
 
 ## Stage 1: Geometry
 

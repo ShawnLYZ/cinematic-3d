@@ -106,6 +106,8 @@ In Claude Code you can also type `/cinematic-3d`, or `/cinematic-3d:cinematic-3d
 The agent shows you before and after pictures, with the brightness, vertex count and frame rate. It asks first
 if it wants to reshape a model, download textures, or change your renderer or `three` version.
 
+For drawn, painted or cartoon looks, use the companion skill [`stylized-3d`](https://github.com/ShawnLYZ/stylized-3d).
+
 ## What is inside
 
 The skill is in `skills/cinematic-3d/`:
