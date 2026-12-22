@@ -10,6 +10,7 @@
   "homepage": "https://github.com/ShawnLYZ/cinematic-3d",
   "repository": "https://github.com/ShawnLYZ/cinematic-3d",
   "license": "MIT",
+  "icon": "./docs/logo.png",
   "keywords": ["threejs", "react-three-fiber", "3d", "webgl", "webgpu", "pbr", "lighting", "materials", "rendering", "skill"],
   "skills": "./skills/"
 }

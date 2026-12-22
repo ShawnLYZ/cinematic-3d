@@ -19,6 +19,9 @@
     "category": "Developer Tools",
     "capabilities": ["Read", "Write"],
     "websiteURL": "https://github.com/ShawnLYZ/cinematic-3d",
+    "brandColor": "#0B6E5C",
+    "composerIcon": "./docs/icon.png",
+    "logo": "./docs/logo.png",
     "defaultPrompt": [
       "This bedroom looks like plastic. Make it look like a real photo.",
       "Build an underground car park at night with a wet floor in Three.js.",

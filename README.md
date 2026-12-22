@@ -1,6 +1,10 @@
-# cinematic-3d
+<div align="center">
+    <img src="docs/logo.png" alt="cinematic-3d logo" width="200" height="200"/>
+    <h1>cinematic-3d</h1>
+    <h3><em>Make Three.js scenes look filmed</em></h3>
+</div>
 
-An agent skill that makes Three.js and React Three Fiber scenes look filmed instead of computer-generated.
+An agent skill that makes Three.js and React Three Fiber scenes look filmed instead of AI-generated.
 
 Code-written 3D usually looks fake because of its surfaces and light, not its models. This skill has the agent
 fix those in order (surfaces, then light, then camera) and check the picture after each step. It improves
@@ -125,7 +129,7 @@ The skill is in `skills/cinematic-3d/`:
 | `evals/` | Three test tasks for checking the skill |
 
 The rest of the repo is for installing it: `.claude-plugin/` for Claude Code, and `.codex-plugin/` and
-`.agents/plugins/` for Codex. `docs/` holds the pictures on this page.
+`.agents/plugins/` for Codex. `docs/` holds the icon and the pictures on this page.
 
 The first time `look.mjs` runs, it installs `puppeteer-core` into your system's temporary folder. It never adds
 anything to your project.
