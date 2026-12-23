@@ -45,6 +45,60 @@ A new scene, built from a written request with no starting file.
 | --- | --- |
 | ![Grey shapes of a garage and two cars](docs/garage-shapes.jpg) | ![The finished garage at night with a wet, reflective floor](docs/garage-final.jpg) |
 
+### Ramen counter
+
+A new scene with no starting file, shown after each step.
+
+| 1. Shapes | 2. Surfaces |
+| --- | --- |
+| ![Grey shapes of a ramen bowl, a cup and chopsticks on a counter](docs/ramen-shapes.jpg) | ![The same counter with wood, glaze and food colours in flat light](docs/ramen-surfaces.jpg) |
+
+| 3. Light | 4. Finish |
+| --- | --- |
+| ![The counter at night under one warm lamp](docs/ramen-light.jpg) | ![The finished counter with steam, glow and rain on the window](docs/ramen-finish.jpg) |
+
+### Street
+
+Same buildings, same cameras.
+
+| Before | After |
+| --- | --- |
+| ![Shopping street in flat daylight, like plastic](docs/street-before.jpg) | ![The same street on a rainy night with lights in the puddles](docs/street-night.jpg) |
+| ![Street corner in flat daylight](docs/street-corner-before.jpg) | ![The same corner at night under a lit cinema sign](docs/street-corner-night.jpg) |
+
+The same street an hour before sunset, and the arcade round the corner:
+
+| | |
+| --- | --- |
+| ![The street in low golden sun with long shadows](docs/street-sunset.jpg) | ![Neon arcade and flower shop beside a wet road](docs/street-arcade.jpg) |
+
+### Watch page
+
+The layout, the text and the strap buttons stay as they were.
+
+| Before | After |
+| --- | --- |
+| ![Product page with a flat grey watch](docs/watch-before.jpg) | ![The same page with a brushed steel watch and a leather strap](docs/watch-after.jpg) |
+
+| | |
+| --- | --- |
+| ![Close-up of the blue dial catching the light](docs/watch-dial.jpg) | ![Close-up of the leather grain and stitching](docs/watch-strap.jpg) |
+
+### Record player
+
+The light stays in place on the grooves while the record turns.
+
+| Before | After |
+| --- | --- |
+| ![Record player in plain colours](docs/record-player-before.jpg) | ![The same record player in walnut and metal under a warm lamp](docs/record-player-after.jpg) |
+
+| | |
+| --- | --- |
+| ![Close-up of light on the vinyl grooves](docs/record-player-vinyl.jpg) | ![The record player from the side, with a shelf of records](docs/record-player-side.jpg) |
+
+Nothing in the ramen, street, watch and record player scenes was downloaded. The leather, the dial and the vinyl
+grooves are not in the skill's kit: the agent wrote them for these scenes.
+
 ## Install
 
 ### Any agent: `skills` command (recommended)
