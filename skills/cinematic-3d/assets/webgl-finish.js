@@ -65,6 +65,15 @@ export function createFinish({ renderer, scene, camera, AOPass = null, quality =
       occlusion.setSize = (width, height) => setSize(Math.ceil(width / 2), Math.ceil(height / 2));
       occlusion.updateGtaoMaterial({ radius, scale: strength, samples: 10 });
       occlusion.blendIntensity = 1;
+      // The pass draws every mesh as if it were solid, so a light beam would darken the floor and walls around it.
+      // So would a picture used as the sky: before r175 this pass sees it as a solid sheet at the centre of the scene.
+      const draw = occlusion.render.bind(occlusion);
+      occlusion.render = (...args) => {
+        const hidden = [], sky = scene.background;
+        if (sky?.isTexture) scene.background = null;
+        scene.traverse((o) => { if (o.visible && (o.userData.effect || o.isSprite)) { o.visible = false; hidden.push(o); } });
+        try { draw(...args); } finally { scene.background = sky; for (const o of hidden) o.visible = true; }
+      };
     }
     composer.addPass(occlusion);
   }
